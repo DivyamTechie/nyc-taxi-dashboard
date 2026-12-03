@@ -18,10 +18,13 @@ section[data-testid="stSidebar"] *{color:white !important}
 </style>
 """, unsafe_allow_html=True)
 
-st.sidebar.markdown("### 🚕 NYC TAXI - COMPLETE")
-uploaded = st.sidebar.file_uploader("📂 Upload CSV", type=["csv"])
-fast = st.sidebar.toggle("⚡ Fast Mode", value=True)
+uploaded_file = st.sidebar.file_uploader("Upload apni CSV (optional)", type=["csv"])
 
+if uploaded_file is not None:
+    df = pd.read_csv(uploaded_file)
+else:
+    # Agar koi upload nahi karega, to GitHub wali default CSV khud khul jayegi
+    df = pd.read_csv("nyc_taxi_curated.csv")
 @st.cache_data(show_spinner=False)
 def load_file(file): return pd.read_csv(file)
 
